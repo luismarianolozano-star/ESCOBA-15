@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Escoba de 15 P2P</title>
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/lobby.css" />
+  <link rel="stylesheet" href="./css/escoba.css" />
+  <script src="./js/peerjs.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <!-- PANTALLA 1: INICIO -->
+    <section id="pantalla-inicio" class="tarjeta">
+      <header class="encabezado">
+        <h1>🧹 Escoba de 15</h1>
+        <span class="badge">Multijugador P2P • Sin Servidor</span>
+      </header>
+
+      <div class="campo">
+        <label for="input-nombre">Tu nombre</label>
+        <input id="input-nombre" type="text" placeholder="Ej: Luis" maxlength="14" autocomplete="off" />
+      </div>
+
+      <!-- Selfie / Avatar (reutiliza js/avatares.js) -->
+      <div class="campo">
+        <label>Tu foto o personaje</label>
+        <div class="selector-avatar">
+          <div id="preview-avatar" class="avatar-circulo grande">🤠</div>
+          <div class="avatar-controles">
+            <label for="input-foto" class="btn-camara">📸 Sacar Selfie / Foto</label>
+            <input id="input-foto" type="file" accept="image/*" capture="user" class="oculto" />
+            <div id="lista-presets" class="presets-fila"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="menu-principal" class="grupo-botones">
+        <button id="btn-abrir-crear" class="btn primario">Crear Partida</button>
+        <button id="btn-abrir-unir" class="btn secundario">Unirse a Partida</button>
+      </div>
+
+      <!-- Submenú Crear -->
+      <div id="panel-crear" class="subpanel oculto">
+        <h3>Configurar Mesa</h3>
+        <div class="campo">
+          <label>Jugadores y Modo</label>
+          <div class="selector-opciones" id="selector-modo">
+            <button type="button" class="opcion activa" data-valor="2-indiv">2 Jug.</button>
+            <button type="button" class="opcion" data-valor="3-indiv">3 Jug.</button>
+            <button type="button" class="opcion" data-valor="4-indiv">4 Todos</button>
+            <button type="button" class="opcion" data-valor="4-parejas">2 vs 2</button>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Puntos para ganar</label>
+          <div class="selector-opciones" id="selector-puntos">
+            <button type="button" class="opcion activa" data-valor="15">A 15 Pts</button>
+            <button type="button" class="opcion" data-valor="21">A 21 Pts</button>
+          </div>
+        </div>
+
+        <div class="fila-acciones">
+          <button id="btn-volver-crear" class="btn fantasma">Volver</button>
+          <button id="btn-confirmar-crear" class="btn primario">Abrir Sala</button>
+        </div>
+      </div>
+
+      <!-- Submenú Unirse -->
+      <div id="panel-unir" class="subpanel oculto">
+        <h3>Ingresar a una Mesa</h3>
+        <div class="campo">
+          <label for="input-codigo">Código de 4 letras</label>
+          <input id="input-codigo" type="text" placeholder="Ej: A1B2" maxlength="4" style="text-transform: uppercase;" />
+        </div>
+        <div class="fila-acciones">
+          <button id="btn-volver-unir" class="btn fantasma">Volver</button>
+          <button id="btn-conectar" class="btn primario">Entrar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: LOBBY -->
+    <section id="pantalla-lobby" class="tarjeta oculto">
+      <div class="info-sala">
+        <div>
+          <span class="etiqueta">CÓDIGO DE SALA</span>
+          <strong id="lbl-codigo" class="codigo-grande">----</strong>
+        </div>
+        <div class="reglas-activas">
+          <span id="lbl-modo-lobby" class="pill">2 Jugadores</span>
+          <span id="lbl-meta-lobby" class="pill">A 15 Pts</span>
+        </div>
+      </div>
+
+      <div id="contenedor-equipos-lobby" class="equipos-grid">
+        <div class="columna-equipo">
+          <h4 id="titulo-col-1">Jugadores</h4>
+          <ul id="lista-equipo-1" class="lista-jugadores"></ul>
+        </div>
+        <div id="col-equipo-2" class="columna-equipo">
+          <h4>Equipo 2 (Ellos)</h4>
+          <ul id="lista-equipo-2" class="lista-jugadores"></ul>
+        </div>
+      </div>
+
+      <button id="btn-cambiar-equipo" class="btn secundario oculto">Cambiar de Equipo</button>
+      <button id="btn-empezar" class="btn primario oculto" disabled>Esperando jugadores...</button>
+    </section>
+
+    <!-- PANTALLA 3: MESA ESCOBA DE 15 -->
+    <section id="pantalla-mesa" class="mesa-escoba oculto">
+      <!-- Marcador dinámico -->
+      <header id="marcador-escoba" class="marcador-grid"></header>
+
+      <!-- Barra de info: Mazo restante + Voz -->
+      <div class="barra-estado-mesa">
+        <span id="lbl-mazo-quedan">🃏 Mazo: 40</span>
+        <span id="lbl-turno-escoba" class="turno-pill">Esperando...</span>
+        <button id="btn-voz" class="btn-voz-mini">🔊 Voz</button>
+      </div>
+
+      <!-- Aviso de última jugada / escoba / resumen de ronda -->
+      <div id="aviso-escoba" class="aviso-banner"></div>
+
+      <!-- Paño central: Cartas disponibles en la mesa para levantar -->
+      <div class="zona-pano">
+        <span class="subtitulo-zona">CARTAS EN LA MESA (Tocá las que suman 15)</span>
+        <div id="cartas-mesa-escoba" class="fila-naipes wrap"></div>
+      </div>
+
+      <!-- Calculadora en vivo de la jugada -->
+      <div id="calculadora-15" class="calc-barra">Elegí una carta de tu mano</div>
+
+      <!-- Mis 3 cartas en mano -->
+      <div class="zona-mano">
+        <span class="subtitulo-zona">TU MANO</span>
+        <div id="mis-cartas-escoba" class="fila-naipes"></div>
+      </div>
+
+      <!-- Botón principal de acción -->
+      <button id="btn-ejecutar-jugada" class="btn primario" disabled>Elegí una carta</button>
+
+      <!-- Modal de Victoria -->
+      <div id="modal-victoria" class="modal-victoria oculto">
+        <div class="modal-contenido">
+          <span class="trofeo">🏆</span>
+          <h2 id="titulo-victoria">¡GANADOR!</h2>
+          <p id="detalle-victoria"></p>
+          <button id="btn-revancha" class="btn primario">Jugar Revancha</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

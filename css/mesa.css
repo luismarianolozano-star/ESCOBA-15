@@ -1,0 +1,605 @@
+.mesa-contenedor {
+  position: relative;
+  background: radial-gradient(circle at 50% 35%, #1e603d 0%, #092115 100%);
+  border: 3px solid #452c17;
+  border-radius: 22px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+/* MARCADOR GRANDE */
+.marcador {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.2fr;
+  gap: 8px;
+  background: rgba(5, 18, 12, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 10px;
+  border-radius: 16px;
+}
+
+.equipo-caja {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.equipo-caja.mi-equipo {
+  border-color: #eab308;
+  background: rgba(234, 179, 8, 0.1);
+}
+
+.eq-titulo {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fde047;
+  letter-spacing: 0.5px;
+}
+
+.eq-nombres {
+  font-size: 0.75rem;
+  color: #e2e8f0;
+  font-weight: 600;
+  margin: 2px 0;
+  max-width: 105px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eq-puntos {
+  font-size: 2.3rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+  margin: 4px 0;
+}
+
+.eq-malas {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.centro-marcador {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-baza {
+  background: #eab308;
+  color: #0f172a;
+  font-weight: 900;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.pill-tanto {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fef08a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+.pill-tanto.flor {
+  background: #db2777;
+  color: #fff;
+}
+
+/* AVISOS Y GUIA CLARA */
+.aviso-canto {
+  background: #fef08a;
+  color: #0f172a;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.guia-accion {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.guia-accion.activo {
+  background: #15803d;
+  border-color: #4ade80;
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.35);
+}
+
+.guia-accion.urgente {
+  background: #b91c1c;
+  border-color: #fca5a5;
+  color: #ffffff;
+}
+
+/* PAÑO Y CARTAS JUGADAS */
+.pano-juego {
+  min-height: 165px;
+  background: rgba(6, 24, 15, 0.55);
+  border: 2px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* NAIPES ESPAÑOLES SVG */
+.mano-jugador {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  min-height: 138px;
+  padding-top: 6px;
+}
+
+.cartas-mesa-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.carta-jugada-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.carta-jugada-item span {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* NAIPES ESPAÑOLES SVG */
+.mano-jugador {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  min-height: 138px;
+  padding-top: 6px;
+}
+
+.naipe {
+  width: 92px;
+  height: 134px;
+  background: linear-gradient(170deg, #fffdf7 0%, #fef3c7 100%);
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+  padding: 5px;
+  user-select: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.naipe-borde {
+  height: 100%;
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3px 5px;
+}
+
+.naipe.chica {
+  width: 68px;
+  height: 98px;
+  padding: 3px;
+}
+
+.naipe.habilitada {
+  cursor: pointer;
+}
+
+.naipe.seleccionada {
+  transform: translateY(-16px) scale(1.05);
+  border: 3px solid #facc15;
+  box-shadow: 0 12px 24px rgba(250, 204, 21, 0.55);
+}
+
+.naipe.bloqueada {
+  opacity: 0.68;
+}
+
+.naipe-esquina {
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.naipe-esquina.inf {
+  text-align: right;
+  transform: rotate(180deg);
+}
+
+.naipe-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.svg-palo {
+  width: 38px;
+  height: 38px;
+}
+
+.naipe.chica .svg-palo {
+  width: 26px;
+  height: 26px;
+}
+
+.naipe-etiqueta {
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+.naipe.chica .naipe-etiqueta {
+  display: none;
+}
+
+.palo-espada { color: #1e3a8a; }
+.palo-basto  { color: #14532d; }
+.palo-oro    { color: #b45309; }
+.palo-copa   { color: #991b1b; }
+
+/* BOTONES */
+.btn-tirar-confirmar {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: #22c55e;
+  color: #052e16;
+  font-weight: 900;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.45);
+}
+
+.zona-cantos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-canto {
+  flex: 1 1 30%;
+  padding: 12px 8px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.btn-canto.primario { background: #eab308; color: #0f172a; }
+.btn-canto.secundario { background: #38bdf8; color: #0f172a; }
+.btn-canto.alerta { background: #fb923c; color: #0f172a; }
+.btn-canto.peligro { background: #ef4444; color: #fff; }
+.btn-canto.flor { background: #ec4899; color: #fff; }
+
+.btn-mazo-chico {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #cbd5e1;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* MODAL DE VICTORIA */
+.modal-victoria {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 18, 12, 0.94);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 20;
+}
+
+.modal-contenido {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.trofeo {
+  font-size: 4rem;
+}
+
+.modal-contenido h2 {
+  color: #facc15;
+  font-size: 1.6rem;
+}
+
+/* Contenedor de Bazas en el paño */
+.cartas-mesa-grid {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  width: 100%;
+}
+
+.grupo-baza {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.titulo-baza {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #fde047;
+  letter-spacing: 0.5px;
+}
+
+.fila-cartas-baza {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  justify-content: center;
+}
+
+/* Cartas tiradas más grandes y legibles */
+.naipe.chica {
+  width: 78px !important;
+  height: 114px !important;
+  flex: 0 0 78px !important;
+  padding: 4px !important;
+}
+
+.naipe.chica .naipe-esquina {
+  font-size: 1.25rem !important;
+}
+
+.naipe.chica .svg-palo {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+/* Resaltado de la carta que va ganando el tiro */
+.carta-jugada-item.ganando .naipe {
+  border: 3px solid #facc15 !important;
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.65) !important;
+  transform: translateY(-3px);
+}
+
+.carta-jugada-item.ganando span {
+  background: #eab308;
+  color: #0f172a;
+  font-weight: 900;
+}
+
+/* ESCENA DE MESA OVALADA */
+.escena-mesa {
+  padding: 26px 8px 18px 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mesa-ovalo {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  background: radial-gradient(circle at center, #25734b 0%, #114028 85%, #0a2919 100%);
+  border: 8px solid #5c3a21;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 25px rgba(0, 0, 0, 0.65),
+    0 10px 25px rgba(0, 0, 0, 0.6),
+    0 0 0 2px #2d1b0e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Centro del paño donde caen las cartas de la mano actual */
+.centro-pano {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+/* Animación 3D al dar vuelta una carta en la mesa */
+.carta-jugada-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  animation: voltearCarta 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes voltearCarta {
+  0% { transform: perspective(400px) rotateY(180deg) scale(0.7); opacity: 0; }
+  100% { transform: perspective(400px) rotateY(0deg) scale(1); opacity: 1; }
+}
+
+.carta-jugada-item span {
+  background: rgba(0, 0, 0, 0.75);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+/* ASIENTOS DE LOS JUGADORES ALREDEDOR DEL ÓVALO */
+.asientos-capa {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.asiento-jugador {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 5;
+}
+
+.asiento-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #0f291c;
+  border: 3px solid #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.asiento-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* El jugador que tiene el turno brilla en verde/dorado */
+.asiento-jugador.turno-activo .asiento-avatar {
+  border-color: #facc15;
+  transform: scale(1.15);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.9);
+}
+
+.asiento-nombre {
+  background: rgba(5, 18, 12, 0.9);
+  color: #f8fafc;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.asiento-jugador.mi-equipo .asiento-nombre {
+  border-color: #eab308;
+  color: #fef08a;
+}
+
+/* Cartitas dorso que le quedan en la mano al rival */
+.mini-cartas-mano {
+  display: flex;
+  gap: 2px;
+  margin-top: 1px;
+}
+
+.mini-dorso {
+  width: 10px;
+  height: 14px;
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  border: 1px solid #fef3c7;
+  border-radius: 2px;
+}
+
+/* Agrandar un poco la mesa para que entren cómodo asientos + cartas */
+.mesa-ovalo {
+  height: 330px !important;
+}
+
+/* Cada asiento ahora tiene su foto + zona de cartas tiradas frente a él */
+.asiento-jugador {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 5;
+}
+
+/* Cartas jugadas por ESE jugador (apiladas en abanico/escalera frente a su asiento) */
+.cartas-del-jugador {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  min-height: 76px;
+}
+
+.cartas-del-jugador .naipe.chica {
+  width: 54px !important;
+  height: 78px !important;
+  flex: 0 0 54px !important;
+  padding: 2px !important;
+  margin-left: -16px; /* Superposición tipo naipes reales en mesa */
+  animation: voltearCarta 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cartas-del-jugador .naipe.chica:first-child {
+  margin-left: 0;
+}
+
+.cartas-del-jugador .naipe.chica .naipe-esquina {
+  font-size: 1rem !important;
+}
+
+.cartas-del-jugador .naipe.chica .svg-palo {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* Resaltar en dorado la carta que ganó cada baza */
+.carta-envolta.gano-baza .naipe {
+  border: 2.5px solid #facc15 !important;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.8) !important;
+  transform: translateY(-4px);
+}
+
+/* Ocultar el contenedor viejo del centro porque ahora cada carta va en su asiento */
+.centro-pano {
+  display: none !important;
+}

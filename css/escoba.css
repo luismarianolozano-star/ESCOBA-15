@@ -1,0 +1,238 @@
+.mesa-escoba {
+  position: relative;
+  background: radial-gradient(circle at 50% 35%, #1e603d 0%, #092115 100%);
+  border: 3px solid #452c17;
+  border-radius: 22px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+.marcador-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  gap: 6px;
+  background: rgba(5, 18, 12, 0.85);
+  padding: 8px;
+  border-radius: 14px;
+}
+
+.tarjeta-puntaje {
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 6px;
+  text-align: center;
+}
+
+.tarjeta-puntaje.activo {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.12);
+}
+
+.tarjeta-puntaje .nombre {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tarjeta-puntaje .pts {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: #facc15;
+  line-height: 1.1;
+}
+
+.tarjeta-puntaje .extra {
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+.barra-estado-mesa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.turno-pill {
+  background: #15803d;
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.btn-voz-mini {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.aviso-banner {
+  background: #fef08a;
+  color: #0f172a;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.zona-pano, .zona-mano {
+  background: rgba(6, 24, 15, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.subtitulo-zona {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+}
+
+.fila-naipes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 112px;
+  width: 100%;
+}
+
+.fila-naipes.wrap {
+  flex-wrap: wrap;
+}
+
+/* Reutiliza estructura de naipe SVG */
+.naipe {
+  width: 82px;
+  height: 118px;
+  flex: 0 0 82px;
+  background: linear-gradient(170deg, #fffdf7 0%, #fef3c7 100%);
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+  padding: 4px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.naipe.chica {
+  width: 72px;
+  height: 104px;
+  flex: 0 0 72px;
+}
+
+.naipe-borde {
+  height: 100%;
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3px 5px;
+}
+
+.naipe-esquina {
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.naipe-esquina.inf {
+  text-align: right;
+  transform: rotate(180deg);
+}
+
+.naipe-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.svg-palo { width: 28px; height: 28px; }
+.naipe.chica .svg-palo { width: 24px; height: 24px; }
+.naipe-etiqueta { font-size: 0.55rem; font-weight: 900; }
+
+.palo-espada { color: #1e3a8a; }
+.palo-basto  { color: #14532d; }
+.palo-oro    { color: #b45309; }
+.palo-copa   { color: #991b1b; }
+
+/* Carta de mi mano seleccionada (Dorado) */
+.naipe.seleccionada-mano {
+  transform: translateY(-12px) scale(1.05);
+  border: 3px solid #facc15;
+  box-shadow: 0 10px 20px rgba(250, 204, 21, 0.55);
+}
+
+/* Carta de la mesa marcada para levantar (Celeste) */
+.naipe.seleccionada-mesa {
+  transform: translateY(-8px) scale(1.04);
+  border: 3px solid #38bdf8;
+  box-shadow: 0 8px 18px rgba(56, 189, 248, 0.6);
+}
+
+.naipe.bloqueada {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.calc-barra {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 7px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #fde047;
+}
+
+.calc-barra.ok-15 {
+  background: #15803d;
+  color: #fff;
+}
+
+.modal-victoria {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 18, 12, 0.94);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 20;
+}
+
+.modal-contenido {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.trofeo { font-size: 4rem; }
+.modal-contenido h2 { color: #facc15; font-size: 1.6rem; }
