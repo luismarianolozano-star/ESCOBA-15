@@ -12,6 +12,13 @@ let avatarActual = obtenerAvatarGuardado();
 let jugadoresSala = [];
 let partida = null;
 
+document.getElementById("btn-volver-portal").onclick = (e) => {
+  const enJuego = document.getElementById("pantalla-inicio").classList.contains("oculto");
+  if (enJuego && !confirm("¿Seguro que querés salir de la partida y volver al menú de juegos?")) {
+    e.preventDefault();
+  }
+};
+
 const mesaUI = crearMesaEscobaUI({
   onAccion(accion) {
     red.enviarAccionJuego(accion);
