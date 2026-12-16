@@ -80,6 +80,42 @@ input:focus {
   color: #0f172a;
 }
 
+/* Ajuste para que la barra superior y la app queden en columna */
+body {
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 12px;
+}
+
+.barra-portal {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.link-portal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(10, 28, 19, 0.85);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fde047;
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s, background 0.2s;
+}
+
+.link-portal:hover {
+  background: rgba(234, 179, 8, 0.2);
+  transform: translateX(-2px);
+}
+
+
 .btn.fantasma {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.25);
